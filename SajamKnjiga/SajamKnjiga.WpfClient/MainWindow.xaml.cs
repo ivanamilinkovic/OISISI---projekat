@@ -205,6 +205,20 @@ namespace SajamKnjiga.WpfClient
                 if (dijalog.ShowDialog() == true)
                     OsveziTabeluPosetilaca();
             }
+            else if (Tabovi.SelectedItem == TabKnjige)
+            {
+                if (TabelaKnjiga.SelectedItem is not Knjiga knjiga)
+                {
+                    MessageBox.Show("Izaberite knjigu u tabeli.", "Edit",
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                IzmeniKnjiguWindow dijalog = new IzmeniKnjiguWindow(new KnjigaController(KnjigaRepository), knjiga);
+                dijalog.Owner = this;
+                dijalog.ShowDialog();
+                // Kad Anđela doda tabelu knjiga (OsveziTabeluKnjiga), ovde će se osvežavati.
+            }
             else
             {
                 MessageBox.Show("Izmena za ovaj tab još nije implementirana.", "Edit",
