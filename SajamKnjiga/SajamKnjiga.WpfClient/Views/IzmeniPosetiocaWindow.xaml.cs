@@ -93,6 +93,28 @@ namespace SajamKnjiga.WpfClient.Views
             return null;
         }
 
+
+        private void PotvrdiButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Izmene se upisuju u postojećeg posetioca tek kad se klikne Potvrdi.
+            _posetilac.Ime = ImeTextBox.Text.Trim();
+            _posetilac.Prezime = PrezimeTextBox.Text.Trim();
+            _posetilac.DatumRodjenja = DatumRodjenjaPicker.SelectedDate!.Value;
+            _posetilac.Adresa.Ulica = UlicaTextBox.Text.Trim();
+            _posetilac.Adresa.Broj = BrojTextBox.Text.Trim();
+            _posetilac.Adresa.Grad = GradTextBox.Text.Trim();
+            _posetilac.Adresa.Drzava = DrzavaTextBox.Text.Trim();
+            _posetilac.KontaktTelefon = TelefonTextBox.Text.Trim();
+            _posetilac.Email = EmailTextBox.Text.Trim();
+            _posetilac.BrojClanskeKarte = BrojKarteTextBox.Text.Trim();
+            _posetilac.TrenutnaGodinaClanstva = int.Parse(GodinaClanstvaTextBox.Text.Trim());
+            _posetilac.Status = StatusComboBox.SelectedIndex == 0 ? StatusPosetioca.R : StatusPosetioca.V;
+
+            _controller.Izmeni(_posetilac);
+
+            DialogResult = true;
+        }
+
         private static bool Prazno(TextBox polje)
         {
             return string.IsNullOrWhiteSpace(polje.Text);
