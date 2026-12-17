@@ -1,9 +1,10 @@
 ﻿using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Threading;
 using SajamKnjiga.Core.DAO;
+using SajamKnjiga.Core.Models;
 using SajamKnjiga.WpfClient.Controllers;
 using SajamKnjiga.WpfClient.Views;
-using System.Windows.Threading;
-using System.Windows.Controls;
 
 namespace SajamKnjiga.WpfClient
 {
@@ -183,6 +184,32 @@ namespace SajamKnjiga.WpfClient
             PosetilacController controller = new PosetilacController(PosetilacRepository);
             TabelaPosetilaca.ItemsSource = null;
             TabelaPosetilaca.ItemsSource = controller.GetAll();
+        }
+
+        // ===== Edit iz menija (8.11) =====
+
+        private void EditMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            // Edit menja izabrani entitet u otvorenom tabu.
+            if (Tabovi.SelectedItem == TabPosetioci)
+            {
+                if (TabelaPosetilaca.SelectedItem is not Posetilac posetilac)
+                {
+                    MessageBox.Show("Izaberite posetioca u tabeli.", "Edit",
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                IzmeniPosetiocaWindow dijalog = new IzmeniPosetiocaWindow(new PosetilacController(PosetilacRepository), posetilac);
+                dijalog.Owner = this;
+                if (dijalog.ShowDialog() == true)
+                    OsveziTabeluPosetilaca();
+            }
+            else
+            {
+                MessageBox.Show("Izmena za ovaj tab još nije implementirana.", "Edit",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            }
         }
     }
 }
