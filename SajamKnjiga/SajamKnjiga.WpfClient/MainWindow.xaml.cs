@@ -63,7 +63,8 @@ namespace SajamKnjiga.WpfClient
             {
                 DodajPosetiocaWindow dijalog = new DodajPosetiocaWindow(new PosetilacController(PosetilacRepository));
                 dijalog.Owner = this;
-                dijalog.ShowDialog();
+                if (dijalog.ShowDialog() == true)
+                    OsveziTabeluPosetilaca();
                 // Kad bude napravljena tabela posetilaca (8.9), ovde će se osvežavati.
             }
             else
