@@ -13,13 +13,13 @@
                 <MenuItem x:Name="NewMenuItem" Header="New" />
                 <MenuItem x:Name="SaveMenuItem" Header="Save" />
                 <MenuItem x:Name="OpenMenuItem" Header="Open">
-                    <MenuItem x:Name="OpenPosetiociMenuItem" Header="Posetioci" />
-                    <MenuItem x:Name="OpenKnjigeMenuItem" Header="Knjige" />
-                    <MenuItem x:Name="OpenAutoriMenuItem" Header="Autori" />
-                    <MenuItem x:Name="OpenIzdavaciMenuItem" Header="Izdavači" />
+                    <MenuItem x:Name="OpenPosetiociMenuItem" Header="Posetioci" Click="OpenPosetiociMenuItem_Click" />
+                    <MenuItem x:Name="OpenKnjigeMenuItem" Header="Knjige" Click="OpenKnjigeMenuItem_Click" />
+                    <MenuItem x:Name="OpenAutoriMenuItem" Header="Autori" Click="OpenAutoriMenuItem_Click" />
+                    <MenuItem x:Name="OpenIzdavaciMenuItem" Header="Izdavači" Click="OpenIzdavaciMenuItem_Click" />
                 </MenuItem>
                 <Separator />
-                <MenuItem x:Name="CloseMenuItem" Header="Close" />
+                <MenuItem x:Name="CloseMenuItem" Header="Close" Click="CloseMenuItem_Click" />
             </MenuItem>
             <MenuItem Header="Edit">
                 <MenuItem x:Name="EditMenuItem" Header="Edit" />

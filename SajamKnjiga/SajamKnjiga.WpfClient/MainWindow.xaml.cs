@@ -21,5 +21,35 @@ namespace SajamKnjiga.WpfClient
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
         }
+
+        // ===== MenuBar (8.6) =====
+
+        private void OpenPosetiociMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            Tabovi.SelectedItem = TabPosetioci;
+        }
+
+        private void OpenKnjigeMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            Tabovi.SelectedItem = TabKnjige;
+        }
+
+        private void OpenAutoriMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            Tabovi.SelectedItem = TabAutori;
+        }
+
+        private void OpenIzdavaciMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            // Prozor sa izdavačima (8.30) se pravi kasnije.
+            MessageBox.Show("Prozor sa izdavačima još nije implementiran.", "Izdavači",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void CloseMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            // Podaci se čuvaju pri svakoj izmeni, pa se aplikacija može odmah zatvoriti.
+            Close();
+        }
     }
 }
