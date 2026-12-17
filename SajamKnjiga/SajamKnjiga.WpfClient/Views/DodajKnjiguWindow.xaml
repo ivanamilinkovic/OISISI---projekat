@@ -63,7 +63,7 @@
 
         <StackPanel Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2"
                     Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-            <Button x:Name="PotvrdiButton" Content="Potvrdi" IsDefault="True" IsEnabled="False" />
+            <Button x:Name="PotvrdiButton" Content="Potvrdi" IsDefault="True" IsEnabled="False" Click="PotvrdiButton_Click" />
             <Button x:Name="OdustaniButton" Content="Odustani" IsCancel="True" />
         </StackPanel>
     </Grid>

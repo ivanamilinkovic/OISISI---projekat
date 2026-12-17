@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using SajamKnjiga.WpfClient.Controllers;
+using SajamKnjiga.Core.Models;
 
 namespace SajamKnjiga.WpfClient.Views
 {
@@ -68,6 +69,25 @@ namespace SajamKnjiga.WpfClient.Views
             if (decimal.TryParse(unos, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal cena))
                 return cena;
             return null;
+        }
+
+        // Knjiga koja je dodata; glavni prozor je koristi da osveži tabelu.
+        public Knjiga? NovaKnjiga { get; private set; }
+
+        private void PotvrdiButton_Click(object sender, RoutedEventArgs e)
+        {
+            Knjiga knjiga = new Knjiga();
+            knjiga.Isbn = IsbnTextBox.Text.Trim();
+            knjiga.Naziv = NazivTextBox.Text.Trim();
+            knjiga.Zanr = ZanrTextBox.Text.Trim();
+            knjiga.GodinaIzdanja = int.Parse(GodinaIzdanjaTextBox.Text.Trim());
+            knjiga.Cena = ProcitajCenu()!.Value;
+            knjiga.BrojStrana = int.Parse(BrojStranaTextBox.Text.Trim());
+
+            _controller.Dodaj(knjiga);
+            NovaKnjiga = knjiga;
+
+            DialogResult = true;
         }
 
         private static bool Prazno(TextBox polje)
