@@ -1,5 +1,7 @@
 ﻿using System.Windows;
 using SajamKnjiga.Core.DAO;
+using SajamKnjiga.WpfClient.Controllers;
+using SajamKnjiga.WpfClient.Views;
 
 namespace SajamKnjiga.WpfClient
 {
@@ -50,6 +52,23 @@ namespace SajamKnjiga.WpfClient
         {
             // Podaci se čuvaju pri svakoj izmeni, pa se aplikacija može odmah zatvoriti.
             Close();
+        }
+
+        private void NewMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            // New dodaje entitet u zavisnosti od otvorenog taba.
+            if (Tabovi.SelectedItem == TabPosetioci)
+            {
+                DodajPosetiocaWindow dijalog = new DodajPosetiocaWindow(new PosetilacController(PosetilacRepository));
+                dijalog.Owner = this;
+                dijalog.ShowDialog();
+                // Kad bude napravljena tabela posetilaca (8.9), ovde će se osvežavati.
+            }
+            else
+            {
+                MessageBox.Show("Dodavanje za ovaj tab još nije implementirano.", "New",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            }
         }
     }
 }

@@ -10,7 +10,7 @@
         <!-- 8.6 MenuBar: popunjava Ivana -->
         <Menu x:Name="GlavniMeni" DockPanel.Dock="Top">
             <MenuItem Header="File">
-                <MenuItem x:Name="NewMenuItem" Header="New" />
+                <MenuItem x:Name="NewMenuItem" Header="New" Click="NewMenuItem_Click" />
                 <MenuItem x:Name="SaveMenuItem" Header="Save" />
                 <MenuItem x:Name="OpenMenuItem" Header="Open">
                     <MenuItem x:Name="OpenPosetiociMenuItem" Header="Posetioci" Click="OpenPosetiociMenuItem_Click" />
