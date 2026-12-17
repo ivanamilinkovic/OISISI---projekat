@@ -63,7 +63,7 @@
         </ToolBarTray>
 
         <!-- 8.8 StatusBar: popunjava Ivana -->
-        <StatusBar x:Name="StatusnaTraka" DockPanel.Dock="Bottom">
+        <StatusBar x:Name="StatusnaTraka" DockPanel.Dock="Bottom" Loaded="StatusnaTraka_Loaded">
             <StatusBarItem>
                 <TextBlock x:Name="NazivTabaTextBlock" Text="Sajam knjiga - Posetioci" />
             </StatusBarItem>
