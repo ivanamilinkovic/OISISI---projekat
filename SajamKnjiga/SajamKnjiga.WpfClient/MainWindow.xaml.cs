@@ -82,5 +82,23 @@ namespace SajamKnjiga.WpfClient
             MessageBox.Show("Svi podaci su sačuvani.", "Save",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
+
+        private void AboutMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            string tekst =
+                "Sajam knjiga, verzija 1.0\n\n" +
+                "Informacioni sistem za upravu sajma knjiga. Aplikacija je namenjena " +
+                "referentu sajma za vođenje evidencije o posetiocima, autorima, knjigama, " +
+                "kupovinama i izdavačima.\n\n" +
+                "Autori:\n\n" +
+                "Ivana Milinković, RA 221/2023\n" +
+                "Studentkinja Fakulteta tehničkih nauka u Novom Sadu. Na projektu je radila " +
+                "posetioce, kupovine, izdavače, meni i statusnu traku.\n\n" +
+                "Anđela Petrović, RA 207/2024\n" +
+                "Studentkinja Fakulteta tehničkih nauka u Novom Sadu. Na projektu je radila " +
+                "autore, knjige, adrese, glavni prozor i toolbar.";
+
+            MessageBox.Show(tekst, "About", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
     }
 }

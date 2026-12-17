@@ -26,7 +26,7 @@
                 <MenuItem x:Name="DeleteMenuItem" Header="Delete" />
             </MenuItem>
             <MenuItem Header="Help">
-                <MenuItem x:Name="AboutMenuItem" Header="About" />
+                <MenuItem x:Name="AboutMenuItem" Header="About" Click="AboutMenuItem_Click" />
             </MenuItem>
         </Menu>
 
