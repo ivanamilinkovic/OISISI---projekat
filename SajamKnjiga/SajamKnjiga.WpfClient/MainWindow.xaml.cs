@@ -70,5 +70,17 @@ namespace SajamKnjiga.WpfClient
                     MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
+
+        private void SaveMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            PosetilacRepository.Save();
+            AutorRepository.Save();
+            KnjigaRepository.Save();
+            KupovinaRepository.Save();
+            IzdavacRepository.Save();
+
+            MessageBox.Show("Svi podaci su sačuvani.", "Save",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+        }
     }
 }

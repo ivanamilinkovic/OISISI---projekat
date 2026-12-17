@@ -11,7 +11,7 @@
         <Menu x:Name="GlavniMeni" DockPanel.Dock="Top">
             <MenuItem Header="File">
                 <MenuItem x:Name="NewMenuItem" Header="New" Click="NewMenuItem_Click" />
-                <MenuItem x:Name="SaveMenuItem" Header="Save" />
+                <MenuItem x:Name="SaveMenuItem" Header="Save" Click="SaveMenuItem_Click" />
                 <MenuItem x:Name="OpenMenuItem" Header="Open">
                     <MenuItem x:Name="OpenPosetiociMenuItem" Header="Posetioci" Click="OpenPosetiociMenuItem_Click" />
                     <MenuItem x:Name="OpenKnjigeMenuItem" Header="Knjige" Click="OpenKnjigeMenuItem_Click" />
