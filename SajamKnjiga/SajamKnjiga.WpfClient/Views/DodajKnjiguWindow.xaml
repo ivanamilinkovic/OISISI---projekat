@@ -1,0 +1,70 @@
+﻿<Window x:Class="SajamKnjiga.WpfClient.Views.DodajKnjiguWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dodavanje knjige"
+        SizeToContent="WidthAndHeight"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,4,12,4" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="0,4" />
+            <Setter Property="Padding" Value="3" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Width" Value="90" />
+            <Setter Property="Padding" Value="4" />
+            <Setter Property="Margin" Value="8,0,0,0" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="260" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="ISBN*" />
+        <TextBox x:Name="IsbnTextBox" Grid.Row="0" Grid.Column="1" />
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Naziv*" />
+        <TextBox x:Name="NazivTextBox" Grid.Row="1" Grid.Column="1" />
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Žanr*" />
+        <TextBox x:Name="ZanrTextBox" Grid.Row="2" Grid.Column="1" />
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Godina izdanja*" />
+        <TextBox x:Name="GodinaIzdanjaTextBox" Grid.Row="3" Grid.Column="1" />
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Cena (RSD)*" />
+        <TextBox x:Name="CenaTextBox" Grid.Row="4" Grid.Column="1" />
+
+        <TextBlock Grid.Row="5" Grid.Column="0" Text="Broj strana*" />
+        <TextBox x:Name="BrojStranaTextBox" Grid.Row="5" Grid.Column="1" />
+
+        <!-- Poruka o grešci: zašto dugme Potvrdi nije aktivno -->
+        <TextBlock x:Name="GreskaTextBlock" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2"
+                   Foreground="Firebrick" TextWrapping="Wrap" MaxWidth="400" Margin="0,8,0,0" />
+
+        <StackPanel Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2"
+                    Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button x:Name="PotvrdiButton" Content="Potvrdi" IsDefault="True" IsEnabled="False" />
+            <Button x:Name="OdustaniButton" Content="Odustani" IsCancel="True" />
+        </StackPanel>
+    </Grid>
+</Window>
