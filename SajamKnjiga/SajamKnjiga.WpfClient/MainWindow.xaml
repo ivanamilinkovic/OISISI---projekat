@@ -22,7 +22,7 @@
                 <MenuItem x:Name="CloseMenuItem" Header="Close" Click="CloseMenuItem_Click" />
             </MenuItem>
             <MenuItem Header="Edit">
-                <MenuItem x:Name="EditMenuItem" Header="Edit" />
+                <MenuItem x:Name="EditMenuItem" Header="Edit" Click="EditMenuItem_Click" />
                 <MenuItem x:Name="DeleteMenuItem" Header="Delete" />
             </MenuItem>
             <MenuItem Header="Help">
