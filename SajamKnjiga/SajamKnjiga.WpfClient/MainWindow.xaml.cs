@@ -1,5 +1,7 @@
 ﻿using System.Windows;
 using SajamKnjiga.Core.DAO;
+using SajamKnjiga.WpfClient.Controllers;
+using SajamKnjiga.WpfClient.Views;
 
 namespace SajamKnjiga.WpfClient
 {
@@ -20,6 +22,83 @@ namespace SajamKnjiga.WpfClient
             // 8.5: prozor zauzima 3/4 ekrana i centriran je (WindowStartupLocation u XAML-u).
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
+        }
+
+        // ===== MenuBar (8.6) =====
+
+        private void OpenPosetiociMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            Tabovi.SelectedItem = TabPosetioci;
+        }
+
+        private void OpenKnjigeMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            Tabovi.SelectedItem = TabKnjige;
+        }
+
+        private void OpenAutoriMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            Tabovi.SelectedItem = TabAutori;
+        }
+
+        private void OpenIzdavaciMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            // Prozor sa izdavačima (8.30) se pravi kasnije.
+            MessageBox.Show("Prozor sa izdavačima još nije implementiran.", "Izdavači",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void CloseMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            // Podaci se čuvaju pri svakoj izmeni, pa se aplikacija može odmah zatvoriti.
+            Close();
+        }
+
+        private void NewMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            // New dodaje entitet u zavisnosti od otvorenog taba.
+            if (Tabovi.SelectedItem == TabPosetioci)
+            {
+                DodajPosetiocaWindow dijalog = new DodajPosetiocaWindow(new PosetilacController(PosetilacRepository));
+                dijalog.Owner = this;
+                dijalog.ShowDialog();
+                // Kad bude napravljena tabela posetilaca (8.9), ovde će se osvežavati.
+            }
+            else
+            {
+                MessageBox.Show("Dodavanje za ovaj tab još nije implementirano.", "New",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
+
+        private void SaveMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            PosetilacRepository.Save();
+            AutorRepository.Save();
+            KnjigaRepository.Save();
+            KupovinaRepository.Save();
+            IzdavacRepository.Save();
+
+            MessageBox.Show("Svi podaci su sačuvani.", "Save",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void AboutMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            string tekst =
+                "Sajam knjiga, verzija 1.0\n\n" +
+                "Informacioni sistem za upravu sajma knjiga. Aplikacija je namenjena " +
+                "referentu sajma za vođenje evidencije o posetiocima, autorima, knjigama, " +
+                "kupovinama i izdavačima.\n\n" +
+                "Autori:\n\n" +
+                "Ivana Milinković, RA 221/2023\n" +
+                "Studentkinja Fakulteta tehničkih nauka u Novom Sadu. Na projektu je radila " +
+                "posetioce, kupovine, izdavače, meni i statusnu traku.\n\n" +
+                "Anđela Petrović, RA 207/2024\n" +
+                "Studentkinja Fakulteta tehničkih nauka u Novom Sadu. Na projektu je radila " +
+                "autore, knjige, adrese, glavni prozor i toolbar.";
+
+            MessageBox.Show(tekst, "About", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }
