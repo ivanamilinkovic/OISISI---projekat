@@ -80,7 +80,16 @@
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
                           SelectionMode="Single"
-                          CanUserAddRows="False"/>
+                           CanUserAddRows="False"
+                          Loaded="TabelaPosetilaca_Loaded">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Br. članske karte" Binding="{Binding BrojClanskeKarte}" Width="Auto" />
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*" />
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*" />
+                        <DataGridTextColumn Header="Adresa" Binding="{Binding Adresa}" Width="2*" />
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="Auto" />
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
 
             <TabItem x:Name="TabAutori" Header="Autori">

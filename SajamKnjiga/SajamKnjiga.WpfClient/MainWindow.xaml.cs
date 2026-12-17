@@ -63,7 +63,8 @@ namespace SajamKnjiga.WpfClient
             {
                 DodajPosetiocaWindow dijalog = new DodajPosetiocaWindow(new PosetilacController(PosetilacRepository));
                 dijalog.Owner = this;
-                dijalog.ShowDialog();
+                if (dijalog.ShowDialog() == true)
+                    OsveziTabeluPosetilaca();
                 // Kad bude napravljena tabela posetilaca (8.9), ovde će se osvežavati.
             }
             else
@@ -161,6 +162,20 @@ namespace SajamKnjiga.WpfClient
         private void OsveziDatumVreme()
         {
             DatumVremeTextBlock.Text = DateTime.Now.ToString("HH:mm  dd.MM.yyyy.");
+        }
+
+        // ===== Tabela posetilaca (8.9) =====
+
+        private void TabelaPosetilaca_Loaded(object sender, RoutedEventArgs e)
+        {
+            OsveziTabeluPosetilaca();
+        }
+
+        private void OsveziTabeluPosetilaca()
+        {
+            PosetilacController controller = new PosetilacController(PosetilacRepository);
+            TabelaPosetilaca.ItemsSource = null;
+            TabelaPosetilaca.ItemsSource = controller.GetAll();
         }
     }
 }
