@@ -88,6 +88,21 @@ namespace SajamKnjiga.WpfClient.Views
             return null;
         }
 
+        private void PotvrdiButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Izmene se upisuju u postojeću knjigu tek kad se klikne Potvrdi.
+            _knjiga.Isbn = IsbnTextBox.Text.Trim();
+            _knjiga.Naziv = NazivTextBox.Text.Trim();
+            _knjiga.Zanr = ZanrTextBox.Text.Trim();
+            _knjiga.GodinaIzdanja = int.Parse(GodinaIzdanjaTextBox.Text.Trim());
+            _knjiga.Cena = ProcitajCenu()!.Value;
+            _knjiga.BrojStrana = int.Parse(BrojStranaTextBox.Text.Trim());
+
+            _controller.Izmeni(_knjiga);
+
+            DialogResult = true;
+        }
+
         private static bool Prazno(TextBox polje)
         {
             return string.IsNullOrWhiteSpace(polje.Text);
