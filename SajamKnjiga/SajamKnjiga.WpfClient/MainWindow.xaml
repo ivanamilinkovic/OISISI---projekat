@@ -72,7 +72,7 @@
             </StatusBarItem>
         </StatusBar>
         <!-- Tabovi sa tabelama (8.9) -->
-        <TabControl x:Name="Tabovi">
+        <TabControl x:Name="Tabovi" SelectionChanged="Tabovi_SelectionChanged">
 
             <TabItem x:Name="TabPosetioci" Header="Posetioci">
                 <!-- Kolone dodaje Ivana (#prikaz_posetilaca) -->

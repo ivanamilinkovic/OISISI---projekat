@@ -2,6 +2,7 @@
 using SajamKnjiga.Core.DAO;
 using SajamKnjiga.WpfClient.Controllers;
 using SajamKnjiga.WpfClient.Views;
+using System.Windows.Controls;
 
 namespace SajamKnjiga.WpfClient
 {
@@ -127,6 +128,19 @@ namespace SajamKnjiga.WpfClient
             // Pretraga je funkcionalnost 8.19.
             MessageBox.Show("Pretraga još nije implementirana.", "Pretraga",
                 MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        // ===== StatusBar (8.8) =====
+
+        private void Tabovi_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            OsveziNazivTaba();
+        }
+
+        private void OsveziNazivTaba()
+        {
+            if (Tabovi.SelectedItem is TabItem tab)
+                NazivTabaTextBlock.Text = "Sajam knjiga - " + tab.Header;
         }
     }
 }
