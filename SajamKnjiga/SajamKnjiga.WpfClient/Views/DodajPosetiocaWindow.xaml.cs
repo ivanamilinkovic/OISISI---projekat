@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using SajamKnjiga.WpfClient.Controllers;
+using SajamKnjiga.Core.Models;
 
 namespace SajamKnjiga.WpfClient.Views
 {
@@ -69,6 +70,32 @@ namespace SajamKnjiga.WpfClient.Views
             return null;
         }
 
+        public Posetilac? NoviPosetilac { get; private set; }
+
+        private void PotvrdiButton_Click(object sender, RoutedEventArgs e)
+        {
+            Posetilac posetilac = new Posetilac();
+            posetilac.Ime = ImeTextBox.Text.Trim();
+            posetilac.Prezime = PrezimeTextBox.Text.Trim();
+            posetilac.DatumRodjenja = DatumRodjenjaPicker.SelectedDate!.Value;
+
+            posetilac.Adresa = new Adresa();
+            posetilac.Adresa.Ulica = UlicaTextBox.Text.Trim();
+            posetilac.Adresa.Broj = BrojTextBox.Text.Trim();
+            posetilac.Adresa.Grad = GradTextBox.Text.Trim();
+            posetilac.Adresa.Drzava = DrzavaTextBox.Text.Trim();
+
+            posetilac.KontaktTelefon = TelefonTextBox.Text.Trim();
+            posetilac.Email = EmailTextBox.Text.Trim();
+            posetilac.BrojClanskeKarte = BrojKarteTextBox.Text.Trim();
+            posetilac.TrenutnaGodinaClanstva = int.Parse(GodinaClanstvaTextBox.Text.Trim());
+            posetilac.Status = StatusComboBox.SelectedIndex == 0 ? StatusPosetioca.R : StatusPosetioca.V;
+
+            _controller.Dodaj(posetilac);
+            NoviPosetilac = posetilac;
+
+            DialogResult = true;
+        }
         private static bool Prazno(TextBox polje)
         {
             return string.IsNullOrWhiteSpace(polje.Text);
