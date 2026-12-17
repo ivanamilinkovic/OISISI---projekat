@@ -8,7 +8,27 @@
     <DockPanel>
 
         <!-- 8.6 MenuBar: popunjava Ivana -->
-        <Menu x:Name="GlavniMeni" DockPanel.Dock="Top"/>
+        <Menu x:Name="GlavniMeni" DockPanel.Dock="Top">
+            <MenuItem Header="File">
+                <MenuItem x:Name="NewMenuItem" Header="New" />
+                <MenuItem x:Name="SaveMenuItem" Header="Save" />
+                <MenuItem x:Name="OpenMenuItem" Header="Open">
+                    <MenuItem x:Name="OpenPosetiociMenuItem" Header="Posetioci" />
+                    <MenuItem x:Name="OpenKnjigeMenuItem" Header="Knjige" />
+                    <MenuItem x:Name="OpenAutoriMenuItem" Header="Autori" />
+                    <MenuItem x:Name="OpenIzdavaciMenuItem" Header="Izdavači" />
+                </MenuItem>
+                <Separator />
+                <MenuItem x:Name="CloseMenuItem" Header="Close" />
+            </MenuItem>
+            <MenuItem Header="Edit">
+                <MenuItem x:Name="EditMenuItem" Header="Edit" />
+                <MenuItem x:Name="DeleteMenuItem" Header="Delete" />
+            </MenuItem>
+            <MenuItem Header="Help">
+                <MenuItem x:Name="AboutMenuItem" Header="About" />
+            </MenuItem>
+        </Menu>
 
         <!-- 8.7 Toolbar: popunjava Anđela -->
         <ToolBarTray DockPanel.Dock="Top">
