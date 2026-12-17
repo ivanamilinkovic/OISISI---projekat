@@ -2,6 +2,8 @@
 using SajamKnjiga.Core.DAO;
 using SajamKnjiga.WpfClient.Controllers;
 using SajamKnjiga.WpfClient.Views;
+using System.Windows.Threading;
+using System.Windows.Controls;
 
 namespace SajamKnjiga.WpfClient
 {
@@ -127,6 +129,38 @@ namespace SajamKnjiga.WpfClient
             // Pretraga je funkcionalnost 8.19.
             MessageBox.Show("Pretraga još nije implementirana.", "Pretraga",
                 MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        // ===== StatusBar (8.8) =====
+
+        private void Tabovi_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            OsveziNazivTaba();
+        }
+
+        private void OsveziNazivTaba()
+        {
+            if (Tabovi.SelectedItem is TabItem tab)
+                NazivTabaTextBlock.Text = "Sajam knjiga - " + tab.Header;
+        }
+
+        private DispatcherTimer? _sat;
+
+        private void StatusnaTraka_Loaded(object sender, RoutedEventArgs e)
+        {
+            OsveziNazivTaba();
+            OsveziDatumVreme();
+
+            // Sat se osvežava svake sekunde.
+            _sat = new DispatcherTimer();
+            _sat.Interval = TimeSpan.FromSeconds(1);
+            _sat.Tick += (s, args) => OsveziDatumVreme();
+            _sat.Start();
+        }
+
+        private void OsveziDatumVreme()
+        {
+            DatumVremeTextBlock.Text = DateTime.Now.ToString("HH:mm  dd.MM.yyyy.");
         }
     }
 }

@@ -63,10 +63,16 @@
         </ToolBarTray>
 
         <!-- 8.8 StatusBar: popunjava Ivana -->
-        <StatusBar x:Name="StatusnaTraka" DockPanel.Dock="Bottom"/>
-
+        <StatusBar x:Name="StatusnaTraka" DockPanel.Dock="Bottom" Loaded="StatusnaTraka_Loaded">
+            <StatusBarItem>
+                <TextBlock x:Name="NazivTabaTextBlock" Text="Sajam knjiga - Posetioci" />
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock x:Name="DatumVremeTextBlock" />
+            </StatusBarItem>
+        </StatusBar>
         <!-- Tabovi sa tabelama (8.9) -->
-        <TabControl x:Name="Tabovi">
+        <TabControl x:Name="Tabovi" SelectionChanged="Tabovi_SelectionChanged">
 
             <TabItem x:Name="TabPosetioci" Header="Posetioci">
                 <!-- Kolone dodaje Ivana (#prikaz_posetilaca) -->
