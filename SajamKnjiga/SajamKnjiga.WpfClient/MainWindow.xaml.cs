@@ -162,5 +162,19 @@ namespace SajamKnjiga.WpfClient
         {
             DatumVremeTextBlock.Text = DateTime.Now.ToString("HH:mm  dd.MM.yyyy.");
         }
+
+        // ===== Tabela posetilaca (8.9) =====
+
+        private void TabelaPosetilaca_Loaded(object sender, RoutedEventArgs e)
+        {
+            OsveziTabeluPosetilaca();
+        }
+
+        private void OsveziTabeluPosetilaca()
+        {
+            PosetilacController controller = new PosetilacController(PosetilacRepository);
+            TabelaPosetilaca.ItemsSource = null;
+            TabelaPosetilaca.ItemsSource = controller.GetAll();
+        }
     }
 }

@@ -80,7 +80,8 @@
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
                           SelectionMode="Single"
-                          CanUserAddRows="False">
+                           CanUserAddRows="False"
+                          Loaded="TabelaPosetilaca_Loaded">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Br. članske karte" Binding="{Binding BrojClanskeKarte}" Width="Auto" />
                         <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*" />
