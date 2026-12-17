@@ -100,5 +100,33 @@ namespace SajamKnjiga.WpfClient
 
             MessageBox.Show(tekst, "About", MessageBoxButton.OK, MessageBoxImage.Information);
         }
+        // ===== Toolbar (8.7) =====
+
+        private void DodajButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Dugme Dodaj radi isto što i File → New iz menija.
+            NewMenuItem_Click(sender, e);
+        }
+
+        private void IzmeniButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Povezaće se sa dijalozima za izmenu (8.11).
+            MessageBox.Show("Izmena još nije implementirana.", "Izmeni",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void ObrisiButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Brisanje je funkcionalnost 8.12.
+            MessageBox.Show("Brisanje još nije implementirano.", "Obriši",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void PretragaButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Pretraga je funkcionalnost 8.19.
+            MessageBox.Show("Pretraga još nije implementirana.", "Pretraga",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+        }
     }
 }

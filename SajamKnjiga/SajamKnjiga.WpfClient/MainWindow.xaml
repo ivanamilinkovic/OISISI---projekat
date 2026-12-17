@@ -33,19 +33,19 @@
         <!-- 8.7 Toolbar: popunjava Anđela -->
         <ToolBarTray DockPanel.Dock="Top">
             <ToolBar x:Name="GlavniToolbar">
-                <Button x:Name="DodajButton" ToolTip="Dodaj novi entitet u otvorenom tabu">
+                <Button x:Name="DodajButton" ToolTip="Dodaj novi entitet u otvorenom tabu" Click="DodajButton_Click">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" VerticalAlignment="Center" />
                         <TextBlock Text="Dodaj" Margin="5,0,0,0" />
                     </StackPanel>
                 </Button>
-                <Button x:Name="IzmeniButton" ToolTip="Izmeni izabrani entitet">
+                <Button x:Name="IzmeniButton" ToolTip="Izmeni izabrani entitet" Click="IzmeniButton_Click">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" VerticalAlignment="Center" />
                         <TextBlock Text="Izmeni" Margin="5,0,0,0" />
                     </StackPanel>
                 </Button>
-                <Button x:Name="ObrisiButton" ToolTip="Obriši izabrani entitet">
+                <Button x:Name="ObrisiButton" ToolTip="Obriši izabrani entitet" Click="ObrisiButton_Click">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" VerticalAlignment="Center" />
                         <TextBlock Text="Obriši" Margin="5,0,0,0" />
@@ -56,7 +56,7 @@
 
                 <TextBox x:Name="PretragaTextBox" Width="220" VerticalContentAlignment="Center"
                          ToolTip="Unesite tekst za pretragu" />
-                <Button x:Name="PretragaButton" ToolTip="Pretraži">
+                <Button x:Name="PretragaButton" ToolTip="Pretraži" Click="PretragaButton_Click">
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" />
                 </Button>
             </ToolBar>
