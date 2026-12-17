@@ -67,6 +67,13 @@ namespace SajamKnjiga.WpfClient
                     OsveziTabeluPosetilaca();
                 // Kad bude napravljena tabela posetilaca (8.9), ovde će se osvežavati.
             }
+            else if (Tabovi.SelectedItem == TabKnjige)
+            {
+                DodajKnjiguWindow dijalog = new DodajKnjiguWindow(new KnjigaController(KnjigaRepository));
+                dijalog.Owner = this;
+                dijalog.ShowDialog();
+                // Tabelu knjiga (8.9) pravi Anđela; kad bude gotova, ovde će se osvežavati.
+            }
             else
             {
                 MessageBox.Show("Dodavanje za ovaj tab još nije implementirano.", "New",
