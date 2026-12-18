@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using SajamKnjiga.WpfClient.Controllers;
+using SajamKnjiga.Core.Models;
 
 namespace SajamKnjiga.WpfClient.Views
 {
@@ -65,10 +66,33 @@ namespace SajamKnjiga.WpfClient.Views
 
             return null;
         }
+        private void PotvrdiButton_Click(object sender, RoutedEventArgs e)
+        {
+            Autor autor = new Autor();
+            autor.Ime = ImeTextBox.Text.Trim();
+            autor.Prezime = PrezimeTextBox.Text.Trim();
+            autor.DatumRodjenja = DatumRodjenjaPicker.SelectedDate!.Value;
+            autor.Adresa = new Adresa
+            {
+                Ulica = UlicaTextBox.Text.Trim(),
+                Broj = BrojTextBox.Text.Trim(),
+                Grad = GradTextBox.Text.Trim(),
+                Drzava = DrzavaTextBox.Text.Trim()
+            };
+            autor.Telefon = TelefonTextBox.Text.Trim();
+            autor.Email = EmailTextBox.Text.Trim();
+            autor.BrojLicneKarte = BrojLkTextBox.Text.Trim();
+            autor.GodineIskustva = int.Parse(GodineIskustvaTextBox.Text.Trim());
 
+            _controller.Dodaj(autor);
+
+            DialogResult = true;
+        }
         private static bool Prazno(TextBox polje)
         {
             return string.IsNullOrWhiteSpace(polje.Text);
         }
+
+        
     }
 }
