@@ -7,7 +7,7 @@
 
     <DockPanel>
 
-        <!-- 8.6 MenuBar: popunjava Ivana -->
+        
         <Menu x:Name="GlavniMeni" DockPanel.Dock="Top">
             <MenuItem Header="File">
                 <MenuItem x:Name="NewMenuItem" Header="New" Click="NewMenuItem_Click" />
@@ -30,7 +30,7 @@
             </MenuItem>
         </Menu>
 
-        <!-- 8.7 Toolbar: popunjava Anđela -->
+        
         <ToolBarTray DockPanel.Dock="Top">
             <ToolBar x:Name="GlavniToolbar">
                 <Button x:Name="DodajButton" ToolTip="Dodaj novi entitet u otvorenom tabu" Click="DodajButton_Click">
@@ -62,7 +62,7 @@
             </ToolBar>
         </ToolBarTray>
 
-        <!-- 8.8 StatusBar: popunjava Ivana -->
+        
         <StatusBar x:Name="StatusnaTraka" DockPanel.Dock="Bottom" Loaded="StatusnaTraka_Loaded">
             <StatusBarItem>
                 <TextBlock x:Name="NazivTabaTextBlock" Text="Sajam knjiga - Posetioci" />
@@ -71,11 +71,10 @@
                 <TextBlock x:Name="DatumVremeTextBlock" />
             </StatusBarItem>
         </StatusBar>
-        <!-- Tabovi sa tabelama (8.9) -->
+        
         <TabControl x:Name="Tabovi" SelectionChanged="Tabovi_SelectionChanged">
 
             <TabItem x:Name="TabPosetioci" Header="Posetioci">
-                <!-- Kolone dodaje Ivana (#prikaz_posetilaca) -->
                 <DataGrid x:Name="TabelaPosetilaca"
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
@@ -93,7 +92,6 @@
             </TabItem>
 
             <TabItem x:Name="TabAutori" Header="Autori">
-                <!-- Kolone dodaje Anđela (#prikaz_autora) -->
                 <DataGrid x:Name="TabelaAutora"
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
@@ -110,7 +108,6 @@
             </TabItem>
 
             <TabItem x:Name="TabKnjige" Header="Knjige">
-                <!-- Kolone dodaje Anđela (#prikaz_knjiga) -->
                 <DataGrid x:Name="TabelaKnjiga"
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
