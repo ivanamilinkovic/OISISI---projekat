@@ -115,7 +115,17 @@
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
                           SelectionMode="Single"
-                          CanUserAddRows="False"/>
+                          CanUserAddRows="False"
+                          Loaded="TabelaKnjiga_Loaded">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="Auto" />
+                        <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="2*" />
+                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena, StringFormat={}{0:N2} RSD}" Width="Auto" />
+                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" Width="Auto" />
+                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+
             </TabItem>
 
         </TabControl>

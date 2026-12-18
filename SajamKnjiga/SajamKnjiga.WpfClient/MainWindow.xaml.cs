@@ -40,6 +40,19 @@ namespace SajamKnjiga.WpfClient
             TabelaAutora.ItemsSource = null;
             TabelaAutora.ItemsSource = controller.GetAll();
         }
+        // ===== Tabela knjiga (8.9) =====
+
+        private void TabelaKnjiga_Loaded(object sender, RoutedEventArgs e)
+        {
+            OsveziTabeluKnjiga();
+        }
+
+        private void OsveziTabeluKnjiga()
+        {
+            KnjigaController controller = new KnjigaController(KnjigaRepository);
+            TabelaKnjiga.ItemsSource = null;
+            TabelaKnjiga.ItemsSource = controller.GetAll();
+        }
 
 
         // ===== MenuBar (8.6) =====
