@@ -101,7 +101,13 @@ namespace SajamKnjiga.WpfClient
                 dijalog.Owner = this;
                 if (dijalog.ShowDialog() == true)
                     OsveziTabeluKnjiga();
-                // Tabelu knjiga (8.9) pravi Anđela; kad bude gotova, ovde će se osvežavati.
+            }
+            else if (Tabovi.SelectedItem == TabAutori)
+            {
+                DodajAutoraWindow dijalog = new DodajAutoraWindow(new AutorController(AutorRepository));
+                dijalog.Owner = this;
+                if (dijalog.ShowDialog() == true)
+                    OsveziTabeluAutora();
             }
             else
             {
