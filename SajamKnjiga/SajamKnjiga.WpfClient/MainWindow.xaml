@@ -129,28 +129,70 @@
 
     <DockPanel>
 
-        
         <Menu x:Name="GlavniMeni" DockPanel.Dock="Top">
             <MenuItem Header="File">
-                <MenuItem x:Name="NewMenuItem" Header="New" Click="NewMenuItem_Click" />
-                <MenuItem x:Name="SaveMenuItem" Header="Save" Click="SaveMenuItem_Click" />
+                <MenuItem x:Name="NewMenuItem" Header="New" Click="NewMenuItem_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="SaveMenuItem" Header="Save" Click="SaveMenuItem_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74E;" />
+                    </MenuItem.Icon>
+                </MenuItem>
                 <MenuItem x:Name="OpenMenuItem" Header="Open">
-                    <MenuItem x:Name="OpenPosetiociMenuItem" Header="Posetioci" Click="OpenPosetiociMenuItem_Click" />
-                    <MenuItem x:Name="OpenKnjigeMenuItem" Header="Knjige" Click="OpenKnjigeMenuItem_Click" />
-                    <MenuItem x:Name="OpenAutoriMenuItem" Header="Autori" Click="OpenAutoriMenuItem_Click" />
-                    <MenuItem x:Name="OpenIzdavaciMenuItem" Header="Izdavači" Click="OpenIzdavaciMenuItem_Click" />
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8E5;" />
+                    </MenuItem.Icon>
+                    <MenuItem x:Name="OpenPosetiociMenuItem" Header="Posetioci" Click="OpenPosetiociMenuItem_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE716;" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem x:Name="OpenKnjigeMenuItem" Header="Knjige" Click="OpenKnjigeMenuItem_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8F1;" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem x:Name="OpenAutoriMenuItem" Header="Autori" Click="OpenAutoriMenuItem_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE77B;" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem x:Name="OpenIzdavaciMenuItem" Header="Izdavači" Click="OpenIzdavaciMenuItem_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE821;" />
+                        </MenuItem.Icon>
+                    </MenuItem>
                 </MenuItem>
                 <Separator />
-                <MenuItem x:Name="CloseMenuItem" Header="Close" Click="CloseMenuItem_Click" />
+                <MenuItem x:Name="CloseMenuItem" Header="Close" Click="CloseMenuItem_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE711;" />
+                    </MenuItem.Icon>
+                </MenuItem>
             </MenuItem>
             <MenuItem Header="Edit">
-                <MenuItem x:Name="EditMenuItem" Header="Edit" Click="EditMenuItem_Click" />
-                <MenuItem x:Name="DeleteMenuItem" Header="Delete" />
+                <MenuItem x:Name="EditMenuItem" Header="Edit" Click="EditMenuItem_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="DeleteMenuItem" Header="Delete" Click="ObrisiButton_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" />
+                    </MenuItem.Icon>
+                </MenuItem>
             </MenuItem>
             <MenuItem Header="Help">
-                <MenuItem x:Name="AboutMenuItem" Header="About" Click="AboutMenuItem_Click" />
+                <MenuItem x:Name="AboutMenuItem" Header="About" Click="AboutMenuItem_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;" />
+                    </MenuItem.Icon>
+                </MenuItem>
             </MenuItem>
-        </Menu>
+        </Menu> 
 
         
         <ToolBarTray DockPanel.Dock="Top">
