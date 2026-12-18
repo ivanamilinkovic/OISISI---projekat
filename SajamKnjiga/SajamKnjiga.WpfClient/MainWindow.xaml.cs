@@ -155,9 +155,8 @@ namespace SajamKnjiga.WpfClient
 
         private void IzmeniButton_Click(object sender, RoutedEventArgs e)
         {
-            // Povezaće se sa dijalozima za izmenu (8.11).
-            MessageBox.Show("Izmena još nije implementirana.", "Izmeni",
-                MessageBoxButton.OK, MessageBoxImage.Information);
+            // Dugme Izmeni radi isto što i Edit iz menija.
+            EditMenuItem_Click(sender, e);
         }
 
         private void ObrisiButton_Click(object sender, RoutedEventArgs e)
