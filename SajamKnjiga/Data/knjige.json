@@ -1,45 +1,12 @@
 [
-  {
-    "Id": 1,
-    "Isbn": "978-86-1-000001",
-    "Naziv": "Na Drini cuprija",
-    "Zanr": "Roman",
-    "GodinaIzdanja": 1945,
-    "Cena": 1200,
-    "BrojStrana": 350,
-    "IzdavacId": null,
-    "AutoriIds": [],
-    "KupciIds": [
-      1
-    ],
-    "ListaZeljaIds": []
-  },
-  {
-    "Id": 2,
-    "Isbn": "978-86-1-000002",
-    "Naziv": "Prokleta avlija",
-    "Zanr": "Roman",
-    "GodinaIzdanja": 1954,
-    "Cena": 900,
-    "BrojStrana": 150,
-    "IzdavacId": null,
-    "AutoriIds": [],
-    "KupciIds": [
-      1
-    ],
-    "ListaZeljaIds": []
-  },
-  {
-    "Id": 3,
-    "Isbn": "978-86-000003",
-    "Naziv": "Trazim pomilovanje",
-    "Zanr": "poezija",
-    "GodinaIzdanja": 1964,
-    "Cena": 800,
-    "BrojStrana": 120,
-    "IzdavacId": null,
-    "AutoriIds": [],
-    "KupciIds": [],
-    "ListaZeljaIds": []
-  }
+  { "Id": 1, "Isbn": "978-86-1-000001", "Naziv": "Na Drini ćuprija", "Zanr": "Roman", "GodinaIzdanja": 1945, "Cena": 1200, "BrojStrana": 350, "IzdavacId": 1, "AutoriIds": [1], "KupciIds": [1, 7], "ListaZeljaIds": [4] },
+  { "Id": 2, "Isbn": "978-86-1-000002", "Naziv": "Prokleta avlija", "Zanr": "Roman", "GodinaIzdanja": 1954, "Cena": 900, "BrojStrana": 150, "IzdavacId": 1, "AutoriIds": [1], "KupciIds": [1], "ListaZeljaIds": [8] },
+  { "Id": 3, "Isbn": "978-86-1-000003", "Naziv": "Tražim pomilovanje", "Zanr": "Poezija", "GodinaIzdanja": 1964, "Cena": 800, "BrojStrana": 120, "IzdavacId": 2, "AutoriIds": [2], "KupciIds": [2], "ListaZeljaIds": [4] },
+  { "Id": 4, "Isbn": "978-86-1-000004", "Naziv": "Gospođa ministarka", "Zanr": "Drama", "GodinaIzdanja": 1929, "Cena": 750, "BrojStrana": 110, "IzdavacId": 3, "AutoriIds": [3], "KupciIds": [3], "ListaZeljaIds": [] },
+  { "Id": 5, "Isbn": "978-86-1-000005", "Naziv": "Sumnjivo lice", "Zanr": "Drama", "GodinaIzdanja": 1923, "Cena": 700, "BrojStrana": 100, "IzdavacId": 3, "AutoriIds": [3], "KupciIds": [7], "ListaZeljaIds": [] },
+  { "Id": 6, "Isbn": "978-86-1-000006", "Naziv": "Derviš i smrt", "Zanr": "Roman", "GodinaIzdanja": 1966, "Cena": 1300, "BrojStrana": 420, "IzdavacId": 1, "AutoriIds": [4], "KupciIds": [2], "ListaZeljaIds": [1] },
+  { "Id": 7, "Isbn": "978-86-1-000007", "Naziv": "Tvrđava", "Zanr": "Roman", "GodinaIzdanja": 1970, "Cena": 1250, "BrojStrana": 460, "IzdavacId": 2, "AutoriIds": [4], "KupciIds": [5], "ListaZeljaIds": [3] },
+  { "Id": 8, "Isbn": "978-86-1-000008", "Naziv": "Grobnica za Borisa Davidoviča", "Zanr": "Zbirka priča", "GodinaIzdanja": 1976, "Cena": 1100, "BrojStrana": 180, "IzdavacId": 2, "AutoriIds": [5], "KupciIds": [5], "ListaZeljaIds": [3] },
+  { "Id": 9, "Isbn": "978-86-1-000009", "Naziv": "Bašta, pepeo", "Zanr": "Roman", "GodinaIzdanja": 1965, "Cena": 1000, "BrojStrana": 200, "IzdavacId": 1, "AutoriIds": [5], "KupciIds": [7], "ListaZeljaIds": [6] },
+  { "Id": 10, "Isbn": "978-86-1-000010", "Naziv": "Đulići", "Zanr": "Poezija", "GodinaIzdanja": 1864, "Cena": 650, "BrojStrana": 90, "IzdavacId": 3, "AutoriIds": [6], "KupciIds": [2], "ListaZeljaIds": [8] }
 ]
