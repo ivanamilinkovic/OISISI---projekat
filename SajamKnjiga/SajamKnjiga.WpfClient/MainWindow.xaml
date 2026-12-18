@@ -4,6 +4,128 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" x:Class="SajamKnjiga.WpfClient.MainWindow"
         Title="Sajam knjiga"
         WindowStartupLocation="CenterScreen" d:DesignHeight="483.105" d:DesignWidth="835.547">
+    <Window.Resources>
+        <!-- Zajednički izgled za sve tabele: naizmenične boje redova -->
+        <Style TargetType="DataGrid">
+            <Setter Property="RowBackground" Value="#FDECEF" />
+            <Setter Property="AlternatingRowBackground" Value="#EEF7EE" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="HorizontalGridLinesBrush" Value="#DDE3EA" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+        </Style>
+
+        <!-- Zaglavlja kolona: jača roza, podebljan tekst -->
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F8C8D4" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="8,6" />
+            <Setter Property="BorderBrush" Value="#E8A9B9" />
+            <Setter Property="BorderThickness" Value="0,0,1,1" />
+        </Style>
+
+        <!-- Izabrani red: zelena umesto standardne plave -->
+        <Style TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0" />
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#B9DFBB" />
+                    <Setter Property="Foreground" Value="Black" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Meni i toolbar: svetlozelena -->
+        <Style TargetType="Menu">
+            <Setter Property="Background" Value="#EEF7EE" />
+            <Setter Property="Padding" Value="2" />
+            <!-- Stavke na traci menija (File, Edit, Help) -->
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="MenuItem">
+                        <Setter Property="Background" Value="#F8C8D4" />
+                        <Setter Property="BorderBrush" Value="#E8A9B9" />
+                        <Setter Property="BorderThickness" Value="1" />
+                        <Setter Property="Margin" Value="2,0" />
+                        <Setter Property="Padding" Value="10,3" />
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ToolBarTray">
+            <Setter Property="Background" Value="#EEF7EE" />
+        </Style>
+        <Style TargetType="ToolBar">
+            <Setter Property="Background" Value="#EEF7EE" />
+        </Style>
+
+        <!-- Statusna traka: svetloroza -->
+        <Style TargetType="StatusBar">
+            <Setter Property="Background" Value="#F8C8D4" />
+        </Style>
+
+        <Style TargetType="TabItem">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Okvir"
+                                Background="#FDECEF"
+                                BorderBrush="#E8A9B9"
+                                BorderThickness="1,1,1,0"
+                                CornerRadius="6,6,0,0"
+                                Margin="2,0,0,0"
+                                Padding="14,5">
+                            <ContentPresenter x:Name="Naslov"
+                                              ContentSource="Header"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Okvir" Property="Background" Value="#DCEFDD" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Okvir" Property="Background" Value="#B9DFBB" />
+                                <Setter TargetName="Okvir" Property="BorderBrush" Value="#8CC490" />
+                                <Setter TargetName="Naslov" Property="TextElement.FontWeight" Value="SemiBold" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Dugmad u toolbaru (Dodaj, Izmeni, Obriši, pretraga) -->
+        <Style x:Key="{x:Static ToolBar.ButtonStyleKey}" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Okvir"
+                                Background="#FDECEF"
+                                BorderBrush="#E8A9B9"
+                                BorderThickness="1"
+                                CornerRadius="5"
+                                Margin="2,1"
+                                Padding="8,3">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Okvir" Property="Background" Value="#DCEFDD" />
+                                <Setter TargetName="Okvir" Property="BorderBrush" Value="#8CC490" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Okvir" Property="Background" Value="#B9DFBB" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Okvir" Property="Opacity" Value="0.5" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
 
     <DockPanel>
 
