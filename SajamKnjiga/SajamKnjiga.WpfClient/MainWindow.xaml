@@ -98,7 +98,15 @@
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
                           SelectionMode="Single"
-                          CanUserAddRows="False"/>
+                          CanUserAddRows="False"
+                          Loaded="TabelaAutora_Loaded">                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*" />
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*" />
+                        <DataGridTextColumn Header="Br. LK" Binding="{Binding BrojLicneKarte}" Width="Auto" />
+                        <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}" Width="Auto" />
+                        <DataGridTextColumn Header="E-mejl" Binding="{Binding Email}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
 
             <TabItem x:Name="TabKnjige" Header="Knjige">
