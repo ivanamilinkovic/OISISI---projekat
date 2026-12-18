@@ -252,7 +252,20 @@ namespace SajamKnjiga.WpfClient
                 dijalog.Owner = this;
                 if (dijalog.ShowDialog() == true)
                     OsveziTabeluKnjiga();
-                // Kad Anđela doda tabelu knjiga (OsveziTabeluKnjiga), ovde će se osvežavati.
+            }
+            else if (Tabovi.SelectedItem == TabAutori)
+            {
+                if (TabelaAutora.SelectedItem is not Autor autor)
+                {
+                    MessageBox.Show("Izaberite autora u tabeli.", "Edit",
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                IzmeniAutoraWindow dijalog = new IzmeniAutoraWindow(new AutorController(AutorRepository), autor);
+                dijalog.Owner = this;
+                if (dijalog.ShowDialog() == true)
+                    OsveziTabeluAutora();
             }
             else
             {
