@@ -1,18 +1,13 @@
 [
-  {
-    "Id": 1,
-    "PosetilacId": 1,
-    "KnjigaId": 1,
-    "DatumKupovine": "2025-11-10T00:00:00",
-    "Ocena": 5,
-    "Komentar": "Odlicno"
-  },
-  {
-    "Id": 2,
-    "PosetilacId": 1,
-    "KnjigaId": 2,
-    "DatumKupovine": "2025-11-11T00:00:00",
-    "Ocena": 4,
-    "Komentar": ""
-  }
+  { "Id": 1, "PosetilacId": 1, "KnjigaId": 1, "DatumKupovine": "2025-11-10T00:00:00", "Ocena": 5, "Komentar": "Odlična knjiga" },
+  { "Id": 2, "PosetilacId": 1, "KnjigaId": 2, "DatumKupovine": "2025-11-11T00:00:00", "Ocena": 4, "Komentar": "" },
+  { "Id": 3, "PosetilacId": 2, "KnjigaId": 6, "DatumKupovine": "2025-11-12T00:00:00", "Ocena": 5, "Komentar": "Remek-delo" },
+  { "Id": 4, "PosetilacId": 2, "KnjigaId": 3, "DatumKupovine": "2025-11-12T00:00:00", "Ocena": 5, "Komentar": "" },
+  { "Id": 5, "PosetilacId": 2, "KnjigaId": 10, "DatumKupovine": "2025-11-13T00:00:00", "Ocena": 4, "Komentar": "Lepa poezija" },
+  { "Id": 6, "PosetilacId": 3, "KnjigaId": 4, "DatumKupovine": "2025-11-13T00:00:00", "Ocena": 5, "Komentar": "Odlično za smeh" },
+  { "Id": 7, "PosetilacId": 5, "KnjigaId": 7, "DatumKupovine": "2025-11-14T00:00:00", "Ocena": 4, "Komentar": "" },
+  { "Id": 8, "PosetilacId": 5, "KnjigaId": 8, "DatumKupovine": "2025-11-14T00:00:00", "Ocena": 3, "Komentar": "Malo teže za čitanje" },
+  { "Id": 9, "PosetilacId": 7, "KnjigaId": 1, "DatumKupovine": "2025-11-15T00:00:00", "Ocena": 5, "Komentar": "" },
+  { "Id": 10, "PosetilacId": 7, "KnjigaId": 9, "DatumKupovine": "2025-11-15T00:00:00", "Ocena": 4, "Komentar": "" },
+  { "Id": 11, "PosetilacId": 7, "KnjigaId": 5, "DatumKupovine": "2025-11-16T00:00:00", "Ocena": 5, "Komentar": "Nušić je uvek dobar" }
 ]
