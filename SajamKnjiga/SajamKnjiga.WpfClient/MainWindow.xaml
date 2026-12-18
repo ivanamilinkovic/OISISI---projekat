@@ -98,8 +98,8 @@
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
                           SelectionMode="Single"
-                          CanUserAddRows="False">
-                    <DataGrid.Columns>
+                          CanUserAddRows="False"
+                          Loaded="TabelaAutora_Loaded">                    <DataGrid.Columns>
                         <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*" />
                         <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*" />
                         <DataGridTextColumn Header="Br. LK" Binding="{Binding BrojLicneKarte}" Width="Auto" />

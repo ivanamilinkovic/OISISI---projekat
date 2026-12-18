@@ -27,6 +27,21 @@ namespace SajamKnjiga.WpfClient
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
         }
 
+        // ===== Tabela autora (8.9) =====
+
+        private void TabelaAutora_Loaded(object sender, RoutedEventArgs e)
+        {
+            OsveziTabeluAutora();
+        }
+
+        private void OsveziTabeluAutora()
+        {
+            AutorController controller = new AutorController(AutorRepository);
+            TabelaAutora.ItemsSource = null;
+            TabelaAutora.ItemsSource = controller.GetAll();
+        }
+
+
         // ===== MenuBar (8.6) =====
 
         private void OpenPosetiociMenuItem_Click(object sender, RoutedEventArgs e)
