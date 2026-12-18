@@ -1,45 +1,58 @@
 [
   {
-    "Id": 1,
-    "Ime": "Marko",
-    "Prezime": "Markovic",
-    "DatumRodjenja": "2006-05-08T00:00:00",
-    "Adresa": {
-      "Ulica": "Futoska",
-      "Broj": "53",
-      "Grad": "Novi Sad",
-      "Drzava": "Srbija"
-    },
-    "KontaktTelefon": "065125394",
-    "Email": "marko@gmail.com",
-    "BrojClanskeKarte": "CK-3-2024",
-    "TrenutnaGodinaClanstva": 1,
-    "Status": "R",
-    "ProsecnaOcena": 4.5,
-    "KupovineIds": [
-      1,
-      2
-    ],
-    "ListaZeljaIds": []
+    "Id": 1, "Ime": "Marko", "Prezime": "Marković", "DatumRodjenja": "2006-05-08T00:00:00",
+    "Adresa": { "Ulica": "Futoška", "Broj": "53", "Grad": "Novi Sad", "Drzava": "Srbija" },
+    "KontaktTelefon": "0651253940", "Email": "marko.markovic@example.com",
+    "BrojClanskeKarte": "CK-1-2024", "TrenutnaGodinaClanstva": 2, "Status": "R",
+    "ProsecnaOcena": 4.5, "KupovineIds": [1, 2], "ListaZeljaIds": [6]
   },
   {
-    "Id": 2,
-    "Ime": "Ivana",
-    "Prezime": "Milinkovic",
-    "DatumRodjenja": "2004-05-08T00:00:00",
-    "Adresa": {
-      "Ulica": "Futoska",
-      "Broj": "117",
-      "Grad": "Novi Sad",
-      "Drzava": "Srbija"
-    },
-    "KontaktTelefon": "0659446905",
-    "Email": "ivanamil04@gmail.com",
-    "BrojClanskeKarte": "CK-45-2025",
-    "TrenutnaGodinaClanstva": 2,
-    "Status": "V",
-    "ProsecnaOcena": 0,
-    "KupovineIds": [],
-    "ListaZeljaIds": []
+    "Id": 2, "Ime": "Jelena", "Prezime": "Petrović", "DatumRodjenja": "2003-03-14T00:00:00",
+    "Adresa": { "Ulica": "Bulevar oslobođenja", "Broj": "45", "Grad": "Novi Sad", "Drzava": "Srbija" },
+    "KontaktTelefon": "0641112233", "Email": "jelena.petrovic@example.com",
+    "BrojClanskeKarte": "CK-2-2024", "TrenutnaGodinaClanstva": 2, "Status": "V",
+    "ProsecnaOcena": 4.666666666666667, "KupovineIds": [3, 4, 5], "ListaZeljaIds": []
+  },
+  {
+    "Id": 3, "Ime": "Nikola", "Prezime": "Jovanović", "DatumRodjenja": "1999-11-02T00:00:00",
+    "Adresa": { "Ulica": "Cara Dušana", "Broj": "7", "Grad": "Beograd", "Drzava": "Srbija" },
+    "KontaktTelefon": "0632223344", "Email": "nikola.jovanovic@example.com",
+    "BrojClanskeKarte": "CK-3-2024", "TrenutnaGodinaClanstva": 3, "Status": "R",
+    "ProsecnaOcena": 5, "KupovineIds": [6], "ListaZeljaIds": [7, 8]
+  },
+  {
+    "Id": 4, "Ime": "Milica", "Prezime": "Ilić", "DatumRodjenja": "2001-07-21T00:00:00",
+    "Adresa": { "Ulica": "Kralja Petra I", "Broj": "15", "Grad": "Kragujevac", "Drzava": "Srbija" },
+    "KontaktTelefon": "0603334455", "Email": "milica.ilic@example.com",
+    "BrojClanskeKarte": "CK-4-2025", "TrenutnaGodinaClanstva": 1, "Status": "R",
+    "ProsecnaOcena": 0, "KupovineIds": [], "ListaZeljaIds": [1, 3]
+  },
+  {
+    "Id": 5, "Ime": "Stefan", "Prezime": "Nikolić", "DatumRodjenja": "1995-01-30T00:00:00",
+    "Adresa": { "Ulica": "Vojvode Mišića", "Broj": "9", "Grad": "Niš", "Drzava": "Srbija" },
+    "KontaktTelefon": "0614445566", "Email": "stefan.nikolic@example.com",
+    "BrojClanskeKarte": "CK-5-2025", "TrenutnaGodinaClanstva": 1, "Status": "V",
+    "ProsecnaOcena": 3.5, "KupovineIds": [7, 8], "ListaZeljaIds": []
+  },
+  {
+    "Id": 6, "Ime": "Ana", "Prezime": "Stojanović", "DatumRodjenja": "2004-09-12T00:00:00",
+    "Adresa": { "Ulica": "Zmaj Jovina", "Broj": "22", "Grad": "Novi Sad", "Drzava": "Srbija" },
+    "KontaktTelefon": "0625556677", "Email": "ana.stojanovic@example.com",
+    "BrojClanskeKarte": "CK-6-2025", "TrenutnaGodinaClanstva": 1, "Status": "R",
+    "ProsecnaOcena": 0, "KupovineIds": [], "ListaZeljaIds": [9]
+  },
+  {
+    "Id": 7, "Ime": "Luka", "Prezime": "Đorđević", "DatumRodjenja": "1988-12-05T00:00:00",
+    "Adresa": { "Ulica": "Takovska", "Broj": "3", "Grad": "Beograd", "Drzava": "Srbija" },
+    "KontaktTelefon": "0666667788", "Email": "luka.djordjevic@example.com",
+    "BrojClanskeKarte": "CK-7-2023", "TrenutnaGodinaClanstva": 3, "Status": "V",
+    "ProsecnaOcena": 4.666666666666667, "KupovineIds": [9, 10, 11], "ListaZeljaIds": []
+  },
+  {
+    "Id": 8, "Ime": "Sara", "Prezime": "Pavlović", "DatumRodjenja": "2002-04-18T00:00:00",
+    "Adresa": { "Ulica": "Narodnog fronta", "Broj": "31", "Grad": "Novi Sad", "Drzava": "Srbija" },
+    "KontaktTelefon": "0647778899", "Email": "sara.pavlovic@example.com",
+    "BrojClanskeKarte": "CK-8-2025", "TrenutnaGodinaClanstva": 1, "Status": "R",
+    "ProsecnaOcena": 0, "KupovineIds": [], "ListaZeljaIds": [2, 10]
   }
 ]

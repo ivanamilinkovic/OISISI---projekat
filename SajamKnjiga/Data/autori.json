@@ -1,36 +1,38 @@
 [
   {
-    "Id": 1,
-    "Ime": "Ivo",
-    "Prezime": "Andric",
-    "DatumRodjenja": "1892-10-09T00:00:00",
-    "Adresa": {
-      "Ulica": "Prote Mateje",
-      "Broj": "8",
-      "Grad": "Beograd",
-      "Drzava": "Srbija"
-    },
-    "Telefon": "0601111111",
-    "Email": "ivoadric@gmail.com",
-    "BrojLicneKarte": "09109825",
-    "GodineIskustva": 40,
-    "KnjigeIds": []
+    "Id": 1, "Ime": "Ivo", "Prezime": "Andrić", "DatumRodjenja": "1892-10-09T00:00:00",
+    "Adresa": { "Ulica": "Prote Mateje", "Broj": "8", "Grad": "Beograd", "Drzava": "Srbija" },
+    "Telefon": "0601234501", "Email": "ivo.andric@example.com",
+    "BrojLicneKarte": "001234501", "GodineIskustva": 40, "KnjigeIds": [1, 2]
   },
   {
-    "Id": 2,
-    "Ime": "Desanka",
-    "Prezime": "Maksimovic",
-    "DatumRodjenja": "1898-05-16T00:00:00",
-    "Adresa": {
-      "Ulica": "Bulevar kralja Aleksandra",
-      "Broj": "10",
-      "Grad": "Beograd",
-      "Drzava": "Srbija"
-    },
-    "Telefon": "0602222547",
-    "Email": "desankadesa@gmail.com",
-    "BrojLicneKarte": "1605898523",
-    "GodineIskustva": 20,
-    "KnjigeIds": []
+    "Id": 2, "Ime": "Desanka", "Prezime": "Maksimović", "DatumRodjenja": "1898-05-16T00:00:00",
+    "Adresa": { "Ulica": "Bulevar kralja Aleksandra", "Broj": "10", "Grad": "Beograd", "Drzava": "Srbija" },
+    "Telefon": "0601234502", "Email": "desanka.maksimovic@example.com",
+    "BrojLicneKarte": "001234502", "GodineIskustva": 45, "KnjigeIds": [3]
+  },
+  {
+    "Id": 3, "Ime": "Branislav", "Prezime": "Nušić", "DatumRodjenja": "1864-10-20T00:00:00",
+    "Adresa": { "Ulica": "Knez Mihailova", "Broj": "21", "Grad": "Beograd", "Drzava": "Srbija" },
+    "Telefon": "0601234503", "Email": "branislav.nusic@example.com",
+    "BrojLicneKarte": "001234503", "GodineIskustva": 50, "KnjigeIds": [4, 5]
+  },
+  {
+    "Id": 4, "Ime": "Meša", "Prezime": "Selimović", "DatumRodjenja": "1910-04-26T00:00:00",
+    "Adresa": { "Ulica": "Njegoševa", "Broj": "5", "Grad": "Beograd", "Drzava": "Srbija" },
+    "Telefon": "0601234504", "Email": "mesa.selimovic@example.com",
+    "BrojLicneKarte": "001234504", "GodineIskustva": 35, "KnjigeIds": [6, 7]
+  },
+  {
+    "Id": 5, "Ime": "Danilo", "Prezime": "Kiš", "DatumRodjenja": "1935-02-22T00:00:00",
+    "Adresa": { "Ulica": "Dunavska", "Broj": "3", "Grad": "Novi Sad", "Drzava": "Srbija" },
+    "Telefon": "0601234505", "Email": "danilo.kis@example.com",
+    "BrojLicneKarte": "001234505", "GodineIskustva": 30, "KnjigeIds": [8, 9]
+  },
+  {
+    "Id": 6, "Ime": "Jovan", "Prezime": "Jovanović Zmaj", "DatumRodjenja": "1833-11-24T00:00:00",
+    "Adresa": { "Ulica": "Zmaj Jovina", "Broj": "1", "Grad": "Novi Sad", "Drzava": "Srbija" },
+    "Telefon": "0601234506", "Email": "jovan.zmaj@example.com",
+    "BrojLicneKarte": "001234506", "GodineIskustva": 50, "KnjigeIds": [10]
   }
 ]
