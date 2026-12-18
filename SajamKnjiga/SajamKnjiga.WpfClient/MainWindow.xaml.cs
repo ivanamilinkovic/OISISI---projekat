@@ -94,13 +94,13 @@ namespace SajamKnjiga.WpfClient
                 dijalog.Owner = this;
                 if (dijalog.ShowDialog() == true)
                     OsveziTabeluPosetilaca();
-                // Kad bude napravljena tabela posetilaca (8.9), ovde će se osvežavati.
             }
             else if (Tabovi.SelectedItem == TabKnjige)
             {
                 DodajKnjiguWindow dijalog = new DodajKnjiguWindow(new KnjigaController(KnjigaRepository));
                 dijalog.Owner = this;
-                dijalog.ShowDialog();
+                if (dijalog.ShowDialog() == true)
+                    OsveziTabeluKnjiga();
                 // Tabelu knjiga (8.9) pravi Anđela; kad bude gotova, ovde će se osvežavati.
             }
             else
@@ -244,7 +244,8 @@ namespace SajamKnjiga.WpfClient
 
                 IzmeniKnjiguWindow dijalog = new IzmeniKnjiguWindow(new KnjigaController(KnjigaRepository), knjiga);
                 dijalog.Owner = this;
-                dijalog.ShowDialog();
+                if (dijalog.ShowDialog() == true)
+                    OsveziTabeluKnjiga();
                 // Kad Anđela doda tabelu knjiga (OsveziTabeluKnjiga), ovde će se osvežavati.
             }
             else
