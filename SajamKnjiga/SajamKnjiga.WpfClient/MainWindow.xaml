@@ -115,7 +115,8 @@
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
                           SelectionMode="Single"
-                          CanUserAddRows="False">
+                          CanUserAddRows="False"
+                          Loaded="TabelaKnjiga_Loaded">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="Auto" />
                         <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="2*" />
