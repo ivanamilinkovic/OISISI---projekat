@@ -33,3 +33,18 @@ Desktop aplikacija za upravu sajma knjiga
 
 **Zajedno**
 - #lokalizacija
+
+
+**Pokretanje**
+
+1. Otvoriti `SajamKnjiga/SajamKnjiga.sln` u Visual Studiju (.NET 9).
+2. Kao startni projekat izabrati `SajamKnjiga.WpfClient` (grafička aplikacija) ili `SajamKnjiga.ConsoleClient` (konzolna aplikacija iz KT1).
+3. Pokrenuti (F5). Podaci se učitavaju iz foldera `SajamKnjiga/Data` (JSON).
+
+
+**Struktura projekta**
+
+- `SajamKnjiga.Core` - modeli, DAO (JSON repozitorijumi), interfejsi, pomoćne klase
+- `SajamKnjiga.ConsoleClient` - konzolna aplikacija (funkcionalnosti 8.1-8.4)
+- `SajamKnjiga.WpfClient` - WPF aplikacija po MVC šablonu: `Controllers`, `Views`, `MainWindow`
+- `Data` - JSON fajlovi sa podacima
