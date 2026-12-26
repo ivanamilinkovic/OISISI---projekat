@@ -90,7 +90,7 @@ namespace SajamKnjiga.WpfClient
             // New dodaje entitet u zavisnosti od otvorenog taba.
             if (Tabovi.SelectedItem == TabPosetioci)
             {
-                DodajPosetiocaWindow dijalog = new DodajPosetiocaWindow(new PosetilacController(PosetilacRepository));
+                DodajPosetiocaWindow dijalog = new DodajPosetiocaWindow(new PosetilacController(PosetilacRepository, KupovinaRepository, KnjigaRepository));
                 dijalog.Owner = this;
                 if (dijalog.ShowDialog() == true)
                     OsveziTabeluPosetilaca();
@@ -214,7 +214,7 @@ namespace SajamKnjiga.WpfClient
 
         private void OsveziTabeluPosetilaca()
         {
-            PosetilacController controller = new PosetilacController(PosetilacRepository);
+            PosetilacController controller =  new PosetilacController(PosetilacRepository, KupovinaRepository, KnjigaRepository);
             TabelaPosetilaca.ItemsSource = null;
             TabelaPosetilaca.ItemsSource = controller.GetAll();
         }
@@ -233,7 +233,7 @@ namespace SajamKnjiga.WpfClient
                     return;
                 }
 
-                IzmeniPosetiocaWindow dijalog = new IzmeniPosetiocaWindow(new PosetilacController(PosetilacRepository), posetilac);
+                IzmeniPosetiocaWindow dijalog = new IzmeniPosetiocaWindow( new PosetilacController(PosetilacRepository, KupovinaRepository, KnjigaRepository), posetilac);
                 dijalog.Owner = this;
                 if (dijalog.ShowDialog() == true)
                     OsveziTabeluPosetilaca();

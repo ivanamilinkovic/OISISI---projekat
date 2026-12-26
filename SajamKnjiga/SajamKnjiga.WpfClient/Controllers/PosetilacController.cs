@@ -6,10 +6,14 @@ namespace SajamKnjiga.WpfClient.Controllers
     public class PosetilacController
     {
         private readonly PosetilacRepository _posetioci;
+        private readonly KupovinaRepository _kupovine;
+        private readonly KnjigaRepository _knjige;
 
-        public PosetilacController(PosetilacRepository posetioci)
+        public PosetilacController(PosetilacRepository posetioci, KupovinaRepository kupovine, KnjigaRepository knjige)
         {
             _posetioci = posetioci;
+            _kupovine = kupovine;
+            _knjige = knjige;
         }
 
         public List<Posetilac> GetAll()
