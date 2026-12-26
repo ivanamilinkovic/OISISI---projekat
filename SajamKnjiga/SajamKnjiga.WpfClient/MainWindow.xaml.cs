@@ -90,7 +90,7 @@ namespace SajamKnjiga.WpfClient
             // New dodaje entitet u zavisnosti od otvorenog taba.
             if (Tabovi.SelectedItem == TabPosetioci)
             {
-                DodajPosetiocaWindow dijalog = new DodajPosetiocaWindow(new PosetilacController(PosetilacRepository));
+                DodajPosetiocaWindow dijalog = new DodajPosetiocaWindow(new PosetilacController(PosetilacRepository, KupovinaRepository, KnjigaRepository));
                 dijalog.Owner = this;
                 if (dijalog.ShowDialog() == true)
                     OsveziTabeluPosetilaca();
@@ -161,9 +161,31 @@ namespace SajamKnjiga.WpfClient
 
         private void ObrisiButton_Click(object sender, RoutedEventArgs e)
         {
-            // Brisanje je funkcionalnost 8.12.
-            MessageBox.Show("Brisanje još nije implementirano.", "Obriši",
-                MessageBoxButton.OK, MessageBoxImage.Information);
+            // Briše izabrani entitet u otvorenom tabu (8.12).
+            if (Tabovi.SelectedItem == TabPosetioci)
+            {
+                if (TabelaPosetilaca.SelectedItem is not Posetilac posetilac)
+                {
+                    MessageBox.Show("Izaberite posetioca u tabeli.", "Brisanje",
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                MessageBoxResult odgovor = MessageBox.Show(
+                    "Da li ste sigurni da želite da obrišete posetioca " + posetilac.Ime + " " + posetilac.Prezime + "?",
+                    "Brisanje posetioca", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (odgovor != MessageBoxResult.Yes)
+                    return;
+
+                PosetilacController controller = new PosetilacController(PosetilacRepository, KupovinaRepository, KnjigaRepository);
+                controller.Obrisi(posetilac);
+                OsveziTabeluPosetilaca();
+            }
+            else
+            {
+                MessageBox.Show("Brisanje za ovaj tab još nije implementirano.", "Brisanje",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            }
         }
 
         private void PretragaButton_Click(object sender, RoutedEventArgs e)
@@ -214,7 +236,7 @@ namespace SajamKnjiga.WpfClient
 
         private void OsveziTabeluPosetilaca()
         {
-            PosetilacController controller = new PosetilacController(PosetilacRepository);
+            PosetilacController controller =  new PosetilacController(PosetilacRepository, KupovinaRepository, KnjigaRepository);
             TabelaPosetilaca.ItemsSource = null;
             TabelaPosetilaca.ItemsSource = controller.GetAll();
         }
@@ -233,7 +255,7 @@ namespace SajamKnjiga.WpfClient
                     return;
                 }
 
-                IzmeniPosetiocaWindow dijalog = new IzmeniPosetiocaWindow(new PosetilacController(PosetilacRepository), posetilac);
+                IzmeniPosetiocaWindow dijalog = new IzmeniPosetiocaWindow( new PosetilacController(PosetilacRepository, KupovinaRepository, KnjigaRepository), posetilac);
                 dijalog.Owner = this;
                 if (dijalog.ShowDialog() == true)
                     OsveziTabeluPosetilaca();
