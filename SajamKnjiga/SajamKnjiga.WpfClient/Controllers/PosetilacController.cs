@@ -31,6 +31,28 @@ namespace SajamKnjiga.WpfClient.Controllers
             _posetioci.Update(posetilac);
         }
 
+        // Briše posetioca i sve veze sa njim, da ne ostanu Id-jevi koji ne postoje.
+        public void Obrisi(Posetilac posetilac)
+        {
+            // 1. Brišu se kupovine ovog posetioca.
+            List<Kupovina> njegoveKupovine = _kupovine.GetAll()
+                .Where(k => k.PosetilacId == posetilac.Id)
+                .ToList();
+            foreach (Kupovina kupovina in njegoveKupovine)
+                _kupovine.Delete(kupovina.Id);
+
+            // 2. Posetilac se skida sa svih knjiga: kao kupac i sa liste želja.
+            foreach (Knjiga knjiga in _knjige.GetAll())
+            {
+                knjiga.KupciIds.RemoveAll(id => id == posetilac.Id);
+                knjiga.ListaZeljaIds.RemoveAll(id => id == posetilac.Id);
+            }
+            _knjige.Save();
+
+            // 3. Na kraju se briše sam posetilac.
+            _posetioci.Delete(posetilac.Id);
+        }
+
         public bool BrojKarteZauzet(string broj, int izuzetiId)
         {
             return _posetioci.GetAll().Any(p => p.Id != izuzetiId
